@@ -20,7 +20,6 @@ gestures {
 }
 
 // ===== Autostart =====
-spawn-at-startup "pipewire"
 spawn-at-startup "foot" "--server"
 spawn-at-startup "swaybg" "-i" "/home/mishanthrope/Pictures/wallpaper.png" "-m" "fill"
 
