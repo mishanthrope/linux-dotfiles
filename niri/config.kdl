@@ -1,0 +1,181 @@
+// ===== Input =====
+input {
+    keyboard {
+        xkb {
+            layout "us,ru"
+            options "grp:alt_shift_toggle"
+        }
+    }
+    touchpad {
+        tap
+        natural-scroll
+    }
+}
+
+// no overview when the cursor hits a screen corner
+gestures {
+    hot-corners {
+        off
+    }
+}
+
+// ===== Autostart =====
+spawn-at-startup "pipewire"
+spawn-at-startup "foot" "--server"
+spawn-at-startup "swaybg" "-i" "/home/mishanthrope/Pictures/wallpaper.png" "-m" "fill"
+
+// ===== Look =====
+prefer-no-csd
+
+hotkey-overlay {
+    skip-at-startup
+}
+
+screenshot-path null
+
+cursor {
+    xcursor-theme "Adwaita"
+    xcursor-size 24
+}
+
+// blur strength (niri defaults)
+blur {
+    passes 3
+    offset 3
+}
+
+layout {
+    gaps 32
+    // no outer gaps: cancel them with negative struts
+    struts {
+        left -32
+        right -32
+        top -32
+        bottom -32
+    }
+    background-color "transparent"
+    center-focused-column "never"
+
+    preset-column-widths {
+        proportion 0.33333
+        proportion 0.5
+        proportion 0.66667
+    }
+    default-column-width { proportion 0.5; }
+
+    focus-ring {
+        off
+    }
+
+    border {
+        width 2
+        active-color "#000000"
+        inactive-color "#000000"
+    }
+
+    // dark shadow around windows
+    shadow {
+        on
+        softness 50
+        spread 10
+        offset x=0 y=0
+        color "#000000cc"
+        inactive-color "#000000cc"
+    }
+}
+
+// static wallpaper: keep it out of workspaces
+layer-rule {
+    match namespace="^wallpaper$"
+    place-within-backdrop true
+}
+
+// all windows: square corners + blur behind translucent ones
+window-rule {
+    geometry-corner-radius 0
+    clip-to-geometry true
+    background-effect {
+        blur true
+    }
+}
+
+// translucent firefox
+window-rule {
+    match app-id="^firefox$"
+    opacity 0.8
+}
+
+// ===== Keybindings =====
+binds {
+    // apps
+    Mod+Return { spawn "footclient"; }
+    Mod+R { spawn "rofi" "-show" "drun"; }
+    Mod+Shift+Q { close-window; }
+
+    // navigation (WASD): A/D = columns, W/S = window in column or workspace
+    Mod+A { focus-column-left; }
+    Mod+D { focus-column-right; }
+    Mod+W { focus-window-or-workspace-up; }
+    Mod+S { focus-window-or-workspace-down; }
+
+    // move (Shift+WASD)
+    Mod+Shift+A { move-column-left; }
+    Mod+Shift+D { move-column-right; }
+    Mod+Shift+W { move-window-up-or-to-workspace-up; }
+    Mod+Shift+S { move-window-down-or-to-workspace-down; }
+
+    // columns
+    Mod+X { switch-preset-column-width; }
+    Mod+F { maximize-column; }
+    Mod+Shift+F { fullscreen-window; }
+    Mod+C { center-column; }
+    Mod+BracketLeft  { consume-or-expel-window-left; }
+    Mod+BracketRight { consume-or-expel-window-right; }
+    Mod+T { toggle-column-tabbed-display; }
+
+    // floating
+    Mod+Shift+Space { toggle-window-floating; }
+    Mod+Space { switch-focus-between-floating-and-tiling; }
+
+    // overview of everything
+    Mod+O { toggle-overview; }
+
+    // workspaces by number
+    Mod+1 { focus-workspace 1; }
+    Mod+2 { focus-workspace 2; }
+    Mod+3 { focus-workspace 3; }
+    Mod+4 { focus-workspace 4; }
+    Mod+5 { focus-workspace 5; }
+    Mod+6 { focus-workspace 6; }
+    Mod+7 { focus-workspace 7; }
+    Mod+8 { focus-workspace 8; }
+    Mod+9 { focus-workspace 9; }
+
+    // audio
+    XF86AudioRaiseVolume allow-when-locked=true { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "5%+"; }
+    XF86AudioLowerVolume allow-when-locked=true { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "5%-"; }
+    XF86AudioMute        allow-when-locked=true { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SINK@" "toggle"; }
+    XF86AudioMicMute     allow-when-locked=true { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SOURCE@" "toggle"; }
+
+    // screenshot of the whole screen (to clipboard)
+    Mod+P { screenshot-screen show-pointer=false; }
+    Ctrl+Shift+P { screenshot show-pointer=false; }
+
+    // help & exit
+    Mod+Shift+Slash { show-hotkey-overlay; }
+    Mod+Shift+E { quit; }
+}
+
+// rofi: blur with rounded corners
+layer-rule {
+    match namespace="^rofi$"
+    geometry-corner-radius 12
+    background-effect {
+        blur true
+    }
+}
+
+// slightly slower animations (1.0 = default, bigger = slower)
+animations {
+    slowdown 1.3
+}

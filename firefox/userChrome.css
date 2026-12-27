@@ -1,0 +1,10 @@
+/* dim the whole Firefox like an inactive window */
+#navigator-toolbox,
+#tabbrowser-tabpanels,
+#sidebar-box,
+#sidebar-main {
+    filter: brightness(0.7) !important;
+}
+
+/* hide minimize / maximize / close buttons */
+.titlebar-buttonbox-container { display: none !important; }

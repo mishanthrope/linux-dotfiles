@@ -1,0 +1,71 @@
+configuration {
+    modi: "drun";
+    show-icons: false;
+    display-drun: "";
+    drun-display-format: "{name}";
+}
+
+@theme "/dev/null"
+
+* {
+    bg:       #000000b3;
+    bg-alt:   #ffffff0f;
+    fg:       #c8c8c8;
+    fg-dim:   #707070;
+    border-c: #2e2e33;
+
+    background-color: transparent;
+    text-color: @fg;
+    font: "monospace 12";
+}
+
+window {
+    width: 600px;
+    background-color: @bg;
+    border: 2px;
+    border-color: @border-c;
+    border-radius: 12px;
+    padding: 16px;
+}
+
+mainbox {
+    spacing: 12px;
+    children: [ inputbar, listview ];
+}
+
+inputbar {
+    padding: 10px 12px;
+    border-radius: 8px;
+    background-color: @bg-alt;
+    children: [ entry ];
+}
+
+entry {
+    placeholder: "Search";
+    placeholder-color: @fg-dim;
+}
+
+listview {
+    lines: 8;
+    fixed-height: false;
+    scrollbar: false;
+    spacing: 4px;
+    border: 0;
+}
+
+element {
+    padding: 8px 12px;
+    border-radius: 8px;
+    background-color: transparent;
+    text-color: @fg;
+}
+
+element selected {
+    background-color: @bg-alt;
+    text-color: #ffffff;
+}
+
+element-text {
+    background-color: transparent;
+    text-color: inherit;
+}
